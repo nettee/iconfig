@@ -8,7 +8,8 @@ alias ocf='OH_MY_OPENCODE_SLIM_PRESET=fast opencode'
 export PATH=/Users/william/.opencode/bin:$PATH
 
 # Codex
-alias cx='codex'
+# Keep terminal context (such as Rex's REX_BLOCK) local to this invocation.
+alias cx='codex --no-daemon'
 alias ca='open -a "ChatGPT"'
 
 # Cursor
