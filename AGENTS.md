@@ -8,7 +8,6 @@
 - `config/git/config`
 - `config/p10k.zsh`
 - `config/ghostty/config`
-- `config/cmux/settings.json`
 - `config/looper/config.toml`
 - `config/herdr/config.toml`
 - `config/codex/AGENTS.md`
@@ -32,12 +31,6 @@
 - 仓库内文件：`config/ghostty/config`
 - 目标位置：`~/.config/ghostty/config`
 - 管理方式：通过 `make ghostty` 创建软链接
-
-### cmux
-
-- 仓库内文件：`config/cmux/settings.json`
-- 目标位置：`~/.config/cmux/settings.json`
-- 管理方式：通过 `make cmux` 创建软链接
 
 ### looper
 
@@ -92,7 +85,6 @@
 ## 使用方式
 
 - `make ghostty`
-- `make cmux`
 - `make looper`
 - `make herdr`
 - `make codex`

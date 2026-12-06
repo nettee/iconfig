@@ -2,8 +2,6 @@ ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 
 GHOSTTY_SRC := $(ROOT)/config/ghostty/config
 GHOSTTY_DEST := $(HOME)/.config/ghostty/config
-CMUX_SRC := $(ROOT)/config/cmux/settings.json
-CMUX_DEST := $(HOME)/.config/cmux/settings.json
 LOOPER_SRC := $(ROOT)/config/looper/config.toml
 LOOPER_DEST := $(HOME)/.looper/config.toml
 HERDR_SRC := $(ROOT)/config/herdr/config.toml
@@ -14,19 +12,14 @@ P10K_SRC := $(ROOT)/config/p10k.zsh
 P10K_DEST := $(HOME)/.p10k.zsh
 GITCONFIG_SRC := $(ROOT)/config/git/config
 GITCONFIG_DEST := $(HOME)/.gitconfig
-.PHONY: all ghostty cmux looper herdr codex p10k gitconfig prompt
+.PHONY: all ghostty looper herdr codex p10k gitconfig prompt
 
-all: ghostty cmux looper herdr codex p10k gitconfig
+all: ghostty looper herdr codex p10k gitconfig
 
 ghostty:
 	@mkdir -p "$(dir $(GHOSTTY_DEST))"
 	@ln -sfn "$(GHOSTTY_SRC)" "$(GHOSTTY_DEST)"
 	@echo "linked $(GHOSTTY_DEST) -> $(GHOSTTY_SRC)"
-
-cmux:
-	@mkdir -p "$(dir $(CMUX_DEST))"
-	@ln -sfn "$(CMUX_SRC)" "$(CMUX_DEST)"
-	@echo "linked $(CMUX_DEST) -> $(CMUX_SRC)"
 
 looper:
 	@mkdir -p "$(dir $(LOOPER_DEST))"

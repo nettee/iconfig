@@ -1,9 +1,0 @@
-{
-  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux-settings.schema.json",
-  "schemaVersion": 1,
-  "shortcuts": {
-    "bindings": {
-      "toggleSplitZoom": "cmd+shift+enter"
-    }
-  }
-}
