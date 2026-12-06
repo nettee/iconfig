@@ -1,11 +1,5 @@
-[features]
-talk_normal = false
-
 [parts]
-codex_subagent = "parts/codex_subagent.md"
 let_it_crash_fast_fail = "parts/let_it_crash_fast_fail.md"
-talk_normal = "parts/talk_normal.md"
-lsp_diagnostics_disabled = "parts/lsp_diagnostics_disabled.md"
 github_cli = "parts/github_cli.md"
 
 [[targets]]
@@ -13,5 +7,4 @@ path = "../codex/AGENTS.md"
 parts = [
   "let_it_crash_fast_fail",
   "github_cli",
-  "talk_normal",
 ]

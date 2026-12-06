@@ -59,7 +59,7 @@
 ### 提示词生成器
 
 - `config/codex/AGENTS.md` 由 `config/prompt/prompt-generator.py` 根据 `config/prompt/prompt-generator.toml` 和 `config/prompt/parts/*.md` 生成。
-- 修改公共提示词片段、Let It Crash / Fast Fail、Codex subagent 规则、或目标文件的片段组合/启停时，必须改 `config/prompt/parts/*.md` 或 `prompt-generator.toml`，再运行 `make codex` / `make prompt`。
+- 修改公共提示词片段、Let It Crash / Fast Fail、或目标文件的片段组合/启停时，必须改 `config/prompt/parts/*.md` 或 `prompt-generator.toml`，再运行 `make codex` / `make prompt`。
 - 不要只手改生成目标；生成目标的内容应由 `parts` 和 TOML 维护。
 
 ### gitconfig
