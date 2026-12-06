@@ -3,13 +3,13 @@ model = 'gpt-5.6-terra'
 vendor = 'codex'
 
 [agent.params]
-args = ['exec', '-c', 'approval_policy="never"', '--sandbox', 'danger-full-access', '-c', 'model_reasoning_effort="high"']
+args = ["exec", "-c", "approval_policy=\"never\"", "--sandbox", "danger-full-access", "-c", "model_reasoning_effort=\"high\"", "-c", "service_tier=\"default\""]
 
 [daemon]
 logDir = '/Users/william/.looper/logs'
 mode = 'foreground'
-shutdownTimeoutMs = 1000.0
-workingDirectory = '/Users/william/projects/looper'
+shutdownTimeoutMs = 1000
+workingDirectory = '/Users/william/.looper'
 
 [defaults]
 allowAutoCommit = true
@@ -21,8 +21,8 @@ openPrStrategy = 'all_done'
 
 [logging]
 level = 'info'
-maxFiles = 5.0
-maxSizeMB = 10.0
+maxFiles = 5
+maxSizeMB = 10
 
 [notifications]
 inApp = true
@@ -30,7 +30,7 @@ inApp = true
 [notifications.osascript]
 enabled = true
 soundForLevels = ['action_required', 'failure']
-throttleWindowSeconds = 60.0
+throttleWindowSeconds = 60
 
 [package]
 autoMigrateOnStartup = true
@@ -40,16 +40,17 @@ requireBackupBeforeMigrate = false
 [[projects]]
 id = 'open-design'
 name = 'open-design'
-repoPath = '/Users/william/projects/open-design'
+repoPath = '/Users/william/projects/powerformer/nexu-io/open-design'
 
-[[projects]]
-id = 'vela'
-name = 'vela'
-repoPath = '/Users/william/projects/vela'
-
-[projects.roles]
-[projects.roles.fixer]
+[projects.roles.reviewer.discovery]
 autoDiscovery = true
+
+[[providers]]
+auth = 'tea'
+baseUrl = 'https://code.powerformer.net'
+id = 'powerformer-code'
+kind = 'forgejo'
+teaLogin = 'powerformer'
 
 [roles]
 [roles.fixer]
@@ -62,27 +63,38 @@ blocking = 'REQUEST_CHANGES'
 clean = 'APPROVE'
 
 [scheduler]
-maxConcurrentRuns = 3.0
-pollIntervalSeconds = 30.0
-retryBaseDelayMs = 5000.0
-retryMaxAttempts = 5.0
+maxConcurrentRuns = 3
+pollIntervalSeconds = 30
+retryBaseDelayMs = 5000
+retryMaxAttempts = 5
 
 [server]
 authMode = 'none'
 host = '127.0.0.1'
-port = 4310.0
+port = 4310
 
 [storage]
 backupDir = '/Users/william/.looper/backups'
 dbPath = '/Users/william/.looper/looper.sqlite'
 mode = 'sqlite'
 
+[tools]
+looperPath = '/Users/william/.looper/bin/looper-review-child'
+
 [webhook]
 enabled = true
-mode = "tunnel"
-listenPort = 8765
-publicBaseUrl = "https://looper.nettee.io"
 fallbackPollIntervalSeconds = 300
+listenPort = 8765
+mode = 'tunnel'
+publicBaseUrl = 'https://looper.nettee.io'
 
-[tools]
-looperPath = "/Users/william/.looper/bin/looper-review-child"
+[roles.reviewer.discovery]
+autoDiscovery = false
+
+[roles.reviewer.agent]
+vendor = "codex"
+model = "gpt-6.1-sol"
+
+[roles.fixer.agent]
+vendor = "codex"
+model = "gpt-6.2-sol"
