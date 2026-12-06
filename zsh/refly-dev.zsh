@@ -129,7 +129,6 @@ r-init-worktree() {
   items=(
     "CLAUDE.md"
     ".cursor"
-    ".opencode"
     ".claude"
     "apps/api/.env"
     "apps/web/.env"

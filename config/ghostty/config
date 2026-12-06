@@ -8,9 +8,6 @@ working-directory = home
 # 禁用最常见的编程连字功能 (calt)
 font-feature = -calt
 
-# 避免 OpenCode 出现看不清的文字
-#minimum-contrast = 2.0
-
 # 字体
 # 主字体使用 Nerd Font 版本以匹配 Powerlevel10k 的 nerdfont-v3 配置。
 # JetBrains Mono 不包含完整中文 glyph，中文显式走等宽简体中文 fallback。

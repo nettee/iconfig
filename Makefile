@@ -14,20 +14,9 @@ P10K_SRC := $(ROOT)/config/p10k.zsh
 P10K_DEST := $(HOME)/.p10k.zsh
 GITCONFIG_SRC := $(ROOT)/config/git/config
 GITCONFIG_DEST := $(HOME)/.gitconfig
-OPENCODE_CONFIG_SRC := $(ROOT)/config/opencode/opencode.jsonc
-OPENCODE_CONFIG_DEST := $(HOME)/.config/opencode/opencode.jsonc
-OPENCODE_TUI_SRC := $(ROOT)/config/opencode/tui.jsonc
-OPENCODE_TUI_DEST := $(HOME)/.config/opencode/tui.jsonc
-OPENCODE_PLUGIN_SRC := $(ROOT)/config/opencode/oh-my-opencode-slim.jsonc
-OPENCODE_PLUGIN_DEST := $(HOME)/.config/opencode/oh-my-opencode-slim.jsonc
-OPENCODE_PLUGIN_DIR_SRC := $(ROOT)/config/opencode/oh-my-opencode-slim
-OPENCODE_PLUGIN_DIR_DEST := $(HOME)/.config/opencode/oh-my-opencode-slim
-OPENCODE_LOCAL_PLUGINS_SRC := $(ROOT)/config/opencode/plugins
-OPENCODE_LOCAL_PLUGINS_DEST := $(HOME)/.config/opencode/plugins
+.PHONY: all ghostty cmux looper herdr codex p10k gitconfig prompt
 
-.PHONY: all ghostty cmux looper herdr codex p10k gitconfig opencode opencode-generate prompt
-
-all: ghostty cmux looper herdr codex p10k gitconfig opencode
+all: ghostty cmux looper herdr codex p10k gitconfig
 
 ghostty:
 	@mkdir -p "$(dir $(GHOSTTY_DEST))"
@@ -61,28 +50,6 @@ p10k:
 gitconfig:
 	@ln -sfn "$(GITCONFIG_SRC)" "$(GITCONFIG_DEST)"
 	@echo "linked $(GITCONFIG_DEST) -> $(GITCONFIG_SRC)"
-
-opencode: opencode-generate prompt
-	@mkdir -p "$(dir $(OPENCODE_CONFIG_DEST))"
-	@mkdir -p "$(OPENCODE_PLUGIN_DIR_DEST)"
-	@mkdir -p "$(dir $(OPENCODE_LOCAL_PLUGINS_DEST))"
-	@ln -sfn "$(OPENCODE_CONFIG_SRC)" "$(OPENCODE_CONFIG_DEST)"
-	@echo "linked $(OPENCODE_CONFIG_DEST) -> $(OPENCODE_CONFIG_SRC)"
-	@ln -sfn "$(OPENCODE_TUI_SRC)" "$(OPENCODE_TUI_DEST)"
-	@echo "linked $(OPENCODE_TUI_DEST) -> $(OPENCODE_TUI_SRC)"
-	@ln -sfn "$(OPENCODE_PLUGIN_SRC)" "$(OPENCODE_PLUGIN_DEST)"
-	@echo "linked $(OPENCODE_PLUGIN_DEST) -> $(OPENCODE_PLUGIN_SRC)"
-	@ln -sfn "$(OPENCODE_LOCAL_PLUGINS_SRC)" "$(OPENCODE_LOCAL_PLUGINS_DEST)"
-	@echo "linked $(OPENCODE_LOCAL_PLUGINS_DEST) -> $(OPENCODE_LOCAL_PLUGINS_SRC)"
-	@ln -sfn "$(OPENCODE_PLUGIN_DIR_SRC)/fixer_append.md" "$(OPENCODE_PLUGIN_DIR_DEST)/fixer_append.md"
-	@echo "linked $(OPENCODE_PLUGIN_DIR_DEST)/fixer_append.md -> $(OPENCODE_PLUGIN_DIR_SRC)/fixer_append.md"
-	@ln -sfn "$(OPENCODE_PLUGIN_DIR_SRC)/orchestrator_append.md" "$(OPENCODE_PLUGIN_DIR_DEST)/orchestrator_append.md"
-	@echo "linked $(OPENCODE_PLUGIN_DIR_DEST)/orchestrator_append.md -> $(OPENCODE_PLUGIN_DIR_SRC)/orchestrator_append.md"
-	@ln -sfn "$(OPENCODE_PLUGIN_DIR_SRC)/oracle_append.md" "$(OPENCODE_PLUGIN_DIR_DEST)/oracle_append.md"
-	@echo "linked $(OPENCODE_PLUGIN_DIR_DEST)/oracle_append.md -> $(OPENCODE_PLUGIN_DIR_SRC)/oracle_append.md"
-
-opencode-generate:
-	@python3 "$(ROOT)/config/opencode/config-generator.py"
 
 prompt:
 	@python3 "$(ROOT)/config/prompt/prompt-generator.py"

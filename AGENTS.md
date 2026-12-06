@@ -6,7 +6,6 @@
 
 - `zsh/`
 - `config/git/config`
-- `config/opencode/`
 - `config/p10k.zsh`
 - `config/ghostty/config`
 - `config/cmux/settings.json`
@@ -18,7 +17,7 @@
 
 - 可以保留作参考
 - 默认不继续扩展新能力
-- 如需继续使用，优先考虑迁移到上述五类配置的管理方式
+- 如需继续使用，优先考虑迁移到上述活跃配置的管理方式
 
 当前 `deprecated/` 下主要存放这类历史配置，例如：
 
@@ -64,35 +63,11 @@
 - 目标位置：`~/.p10k.zsh`
 - 管理方式：通过 `make p10k` 创建软链接
 
-### opencode
+### 提示词生成器
 
-- 仓库内文件：
-- `config/opencode/opencode.jsonc`
-- `config/opencode/tui.jsonc`
-- `config/opencode/oh-my-opencode-slim.jsonc`
-- `config/opencode/plugins/notification.js`
-- `config/opencode/oh-my-opencode-slim/fixer_append.md`
-- `config/opencode/oh-my-opencode-slim/orchestrator_append.md`
-- `config/opencode/oh-my-opencode-slim/oracle_append.md`
-- 目标位置：
-- `~/.config/opencode/opencode.jsonc`
-- `~/.config/opencode/tui.jsonc`
-- `~/.config/opencode/oh-my-opencode-slim.jsonc`
-- `~/.config/opencode/plugins/notification.js`
-- `~/.config/opencode/oh-my-opencode-slim/fixer_append.md`
-- `~/.config/opencode/oh-my-opencode-slim/orchestrator_append.md`
-- `~/.config/opencode/oh-my-opencode-slim/oracle_append.md`
-- 管理方式：通过 `make opencode` 创建软链接
-
-#### 生成器约定
-
-- `config/opencode/opencode.jsonc` 和 `config/opencode/oh-my-opencode-slim.jsonc` 是由 `config/opencode/config-generator.py` 根据 `config/opencode/config-generator.toml` 生成的文件。
-  - 修改 active preset、模型映射、agent variant、Chrome DevTools MCP 开关、OpenCode 内置 build/plan agent、OMO Slim agent preset、Council 配置、或 `opencode.jsonc` 中由 generator 固化的稳定结构（例如 provider、permission、mcp、agent）时，必须改 generator 或 TOML，再运行 `make opencode` / `make opencode-generate`。
-  - 不要只手改这两个生成文件；如果 `make opencode` 后出现 diff，优先检查是否漏改了 generator / TOML。
-- `config/codex/AGENTS.md`、`config/opencode/oh-my-opencode-slim/orchestrator_append.md`、`config/opencode/oh-my-opencode-slim/oracle_append.md`、`config/opencode/oh-my-opencode-slim/fixer_append.md` 是由 `config/prompt/prompt-generator.py` 根据 `config/prompt/prompt-generator.toml` 和 `config/prompt/parts/*.md` 生成的文件。
-  - 修改公共提示词片段、Let It Crash / Fast Fail、命令偏好、worktree-kit 规则、Codex subagent 规则、或这些目标文件的片段组合/启停时，必须改 `config/prompt/parts/*.md` 或 `prompt-generator.toml`，再运行 `make opencode` / `make codex` / `make prompt`。
-  - 不要只手改这些生成目标；生成目标的内容应由 `parts` 和 TOML 维护。
-- 手工维护的 opencode 文件包括：`config/opencode/tui.jsonc`、`config/opencode/plugins/notification.js`。这些不走 generator。
+- `config/codex/AGENTS.md` 由 `config/prompt/prompt-generator.py` 根据 `config/prompt/prompt-generator.toml` 和 `config/prompt/parts/*.md` 生成。
+- 修改公共提示词片段、Let It Crash / Fast Fail、Codex subagent 规则、或目标文件的片段组合/启停时，必须改 `config/prompt/parts/*.md` 或 `prompt-generator.toml`，再运行 `make codex` / `make prompt`。
+- 不要只手改生成目标；生成目标的内容应由 `parts` 和 TOML 维护。
 
 ### gitconfig
 
@@ -123,5 +98,4 @@
 - `make codex`
 - `make p10k`
 - `make gitconfig`
-- `make opencode`
 - `make`：一次处理当前 Makefile 中维护的全部活跃配置
