@@ -10,6 +10,7 @@
 - `config/ghostty/config`
 - `config/looper/config.toml`
 - `config/herdr/config.toml`
+- `config/karabiner/`
 - `config/codex/AGENTS.md`
 
 其他历史配置统一收敛到仓库根目录下的 `deprecated/`，一律视为 **deprecated**：
@@ -43,6 +44,13 @@
 - 仓库内文件：`config/herdr/config.toml`
 - 目标位置：`~/.config/herdr/config.toml`
 - 管理方式：通过 `make herdr` 创建软链接
+
+### Karabiner 与 T3 Code
+
+- 飞书会议可能占用 ⌘⇧M。`config/karabiner/t3-model.json` 仅在 T3 Code 前台将它映射为 ⌃⌥M。
+- `make karabiner` 将规则合并到当前选中的 Karabiner 配置，并为 T3 的模型选择器追加 ⌃⌥M，保留原快捷键和终端焦点限制。
+- 两个应用会自行写入配置，因此按需合并，不链接整个文件。先初始化两个应用，再单独运行此目标。修改键位时同步更新 `apply.py` 和规则，保持规则 description 不变以便覆盖。
+- 撤销时删除当前配置中的同名规则和 T3 中追加的 ⌃⌥M 绑定。
 
 ### codex
 
@@ -90,4 +98,5 @@
 - `make codex`
 - `make p10k`
 - `make gitconfig`
-- `make`：一次处理当前 Makefile 中维护的全部活跃配置
+- `make karabiner`（单独运行）
+- `make`：处理上述软链接配置

@@ -46,3 +46,7 @@ gitconfig:
 
 prompt:
 	@python3 "$(ROOT)/config/prompt/prompt-generator.py"
+
+.PHONY: karabiner
+karabiner:
+	@python3 "$(ROOT)/config/karabiner/apply.py"
