@@ -1,4 +1,5 @@
 """Merge the T3 model picker shortcut into both app-managed preferences."""
+import argparse
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -8,19 +9,6 @@ ke = home / ".config/karabiner/karabiner.json"
 t3 = home / ".t3/userdata/keybindings.json"
 rule = json.loads(Path(__file__).with_name("t3-model.json").read_text())
 binding = {"key": "ctrl+alt+m", "command": "modelPicker.toggle", "when": "!terminalFocus"}
-
-config = json.loads(ke.read_text())
-bindings = json.loads(t3.read_text())
-profile, = [p for p in config["profiles"] if p.get("selected")]
-rules = profile.setdefault("complex_modifications", {}).setdefault("rules", [])
-if not isinstance(rules, list) or not isinstance(bindings, list):
-    raise ValueError("Expected lists of rules and keybindings")
-for item in bindings:
-    if item["key"] == binding["key"] and item != binding:
-        raise ValueError(f"Conflicting T3 shortcut: {item}")
-if binding not in bindings:
-    bindings.append(binding)
-rules[:] = [rule] + [r for r in rules if r.get("description") != rule["description"]]
 
 
 def save(path, data):
@@ -34,5 +22,35 @@ def save(path, data):
     print(f"Updated {path}")
 
 
-save(t3, bindings)
-save(ke, config)
+parser = argparse.ArgumentParser()
+parser.add_argument("action", choices=("prepare", "enable", "disable"))
+action = parser.parse_args().action
+
+config = json.loads(ke.read_text())
+profile, = [p for p in config["profiles"] if p.get("selected")]
+rules = profile.setdefault("complex_modifications", {}).setdefault("rules", [])
+if not isinstance(rules, list):
+    raise ValueError("Expected a list of Karabiner rules")
+others = [r for r in rules if r.get("description") != rule["description"]]
+
+if action == "disable":
+    if rules != others:
+        rules[:] = others
+        save(ke, config)
+else:
+    bindings = json.loads(t3.read_text())
+    if not isinstance(bindings, list):
+        raise ValueError("Expected a list of T3 keybindings")
+    for item in bindings:
+        if item["key"] == binding["key"] and item != binding:
+            raise ValueError(f"Conflicting T3 shortcut: {item}")
+    if action == "prepare":
+        if binding not in bindings:
+            bindings.append(binding)
+            save(t3, bindings)
+        print("Test Ctrl+Option+M in T3 chat before running make karabiner-enable.")
+    else:
+        if binding not in bindings:
+            raise ValueError("Run make karabiner and test Ctrl+Option+M in T3 first")
+        rules[:] = [rule] + others
+        save(ke, config)

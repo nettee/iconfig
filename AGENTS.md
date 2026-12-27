@@ -48,9 +48,10 @@
 ### Karabiner 与 T3 Code
 
 - 飞书会议可能占用 ⌘⇧M。`config/karabiner/t3-model.json` 仅在 T3 Code 前台将它映射为 ⌃⌥M。
-- `make karabiner` 将规则合并到当前选中的 Karabiner 配置，并为 T3 的模型选择器追加 ⌃⌥M，保留原快捷键和终端焦点限制。
-- 两个应用会自行写入配置，因此按需合并，不链接整个文件。先初始化两个应用，再单独运行此目标。修改键位时同步更新 `apply.py` 和规则，保持规则 description 不变以便覆盖。
-- 撤销时删除当前配置中的同名规则和 T3 中追加的 ⌃⌥M 绑定。
+- 初始化两个应用后运行 `make karabiner`，只补齐 T3 的 ⌃⌥M 绑定，保留原键和 `!terminalFocus` 条件。此步骤不改变现有转发状态。
+- 在 T3 的 Settings → Keybindings 中确认 Model Picker: Toggle 列出两个快捷键，再从聊天输入框实测 ⌃⌥M。后台服务可能仍缓存旧配置，仅检查 JSON 不够。
+- 确认能打开模型菜单后运行 `make karabiner-enable`，再用实体键盘验证 ⌘⇧M。若失效，运行 `make karabiner-disable`，仅移除当前配置中的同名规则。完全撤销时再删除本次添加的 T3 绑定。
+- 两个应用会自行写入配置，因此按需合并，不链接整个文件。修改键位时同步更新 `apply.py` 和规则，保持规则 description 不变以便覆盖。
 
 ### codex
 
