@@ -46,13 +46,3 @@ gitconfig:
 
 prompt:
 	@python3 "$(ROOT)/config/prompt/prompt-generator.py"
-
-.PHONY: karabiner karabiner-enable karabiner-disable
-karabiner:
-	@python3 "$(ROOT)/config/karabiner/apply.py" prepare
-
-karabiner-enable:
-	@python3 "$(ROOT)/config/karabiner/apply.py" enable
-
-karabiner-disable:
-	@python3 "$(ROOT)/config/karabiner/apply.py" disable
